@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DA15 | Kế Hoạch Thích Ứng Công Nghệ & Thị Trường Lao Động Cơ Khí - HYUTE</title>
+    <style>
+        :root {
+            --bg-page: #ffffff;
+            --bg-soft: #f8fafc;
+            --border-light: #e2e8f0;
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --accent: #d97706;
+            --text-main: #0f172a;
+            --text-body: #334155;
+            --text-muted: #64748b;
+            --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 20px 45px rgba(2, 132, 199, 0.14);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* Thanh điều hướng cố định nền trắng */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 14px 6%;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            background: var(--primary);
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-body);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: color 0.25s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Khu vực Hero kèm mô hình 3D tương tác */
+        .hero-wrapper {
+            position: relative;
+            min-height: 92vh;
+            padding: 110px 6% 60px;
+            background: radial-gradient(circle at 80% 45%, #e0f2fe 0%, #f8fafc 45%, #ffffff 100%);
+            border-bottom: 1px solid var(--border-light);
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .hero-content {
+            z-index: 2;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 50px;
+            background: #e0f2fe;
+            color: var(--primary-dark);
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            border: 1px solid #bae6fd;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 18px;
+            color: var(--text-main);
+        }
+
+        h1 strong {
+            color: var(--primary);
+        }
+
+        .hero-desc {
+            color: var(--text-body);
+            font-size: 1.05rem;
+            margin-bottom: 26px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+            padding: 18px;
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-item h4 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-item p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 6px 18px rgba(2, 132, 199, 0.28);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: #ffffff;
+            color: var(--text-main);
+            border: 1px solid var(--border-light);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Khung Canvas 3D bên phải Hero */
+        .canvas-box {
+            position: relative;
+            width: 100%;
+            height: 480px;
+            background: #ffffff;
+            border-radius: 24px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            user-select: none;
+        }
+
+        #mech-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            cursor: grab;
+        }
+
+        #mech-canvas:active {
+            cursor: grabbing;
+        }
+
+        .hint-3d {
+            position: relative;
+            z-index: 3;
+            margin: 14px auto;
+            padding: 6px 16px;
+            background: rgba(248, 250, 252, 0.95);
+            border: 1px solid var(--border-light);
+            border-radius: 50px;
+            font-size: 0.82rem;
+            color: var(--primary-dark);
+            font-weight: 600;
+            pointer-events: none;
+        }
+
+        /* Section chung */
+        section {
+            padding: 80px 6%;
+            max-width: 1320px;
+            margin: 0 auto;
+        }
+
+        .bg-alt {
+            background-color: var(--bg-soft);
+            max-width: 100%;
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .bg-alt-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .section-title h2 {
+            font-size: 2.05rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            max-width: 740px;
+            margin: 0 auto;
+            font-size: 1rem;
+        }
+
+        /* Thẻ nội dung có hình ảnh minh họa */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 28px;
+        }
+
+        .img-card {
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .img-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: #bae6fd;
+        }
+
+        .illus-wrap {
+            width: 100%;
+            height: 220px;
+            border-bottom: 1px solid var(--border-light);
+            overflow: hidden;
+            background: #f1f5f9;
+        }
+
+        .illus-wrap svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .img-card-body {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-chip {
+            display: inline-block;
+            width: fit-content;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            background: #e0f2fe;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+        }
+
+        .img-card h3 {
+            font-size: 1.22rem;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .img-card p {
+            color: var(--text-body);
+            font-size: 0.94rem;
+            margin-bottom: 14px;
+        }
+
+        .img-card ul {
+            padding-left: 18px;
+            color: var(--text-body);
+            font-size: 0.92rem;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* Khối bài viết phân tích dài 2 cột xen kẽ hình ảnh */
+        .feature-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 44px;
+            align-items: center;
+            margin-top: 56px;
+            background: #ffffff;
+            padding: 36px;
+            border-radius: 24px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-md);
+        }
+
+        .feature-illus {
+            width: 100%;
+            height: 340px;
+            border-radius: 16px;
+            border: 1px solid var(--border-light);
+            overflow: hidden;
+        }
+
+        .feature-illus svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .feature-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 14px;
+            color: var(--text-main);
+        }
+
+        .feature-text p {
+            color: var(--text-body);
+            margin-bottom: 14px;
+            font-size: 0.98rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .feature-list li {
+            padding-left: 26px;
+            position: relative;
+            color: var(--text-body);
+            font-size: 0.95rem;
+        }
+
+        .feature-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        /* Ma trận SWOT nền trắng */
+        .swot-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .swot-box {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 28px;
+            border: 1px solid var(--border-light);
+            border-top: 5px solid var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .swot-box.w { border-top-color: #e11d48; }
+        .swot-box.o { border-top-color: #059669; }
+        .swot-box.t { border-top-color: #d97706; }
+
+        .swot-box h3 {
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .swot-box ul {
+            padding-left: 18px;
+            color: var(--text-body);
+            font-size: 0.95rem;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* Khung 4 trụ cột năng lực */
+        .ksa-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .ksa-card {
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .ksa-card .num {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #e0f2fe;
+            color: var(--primary-dark);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        .ksa-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .ksa-card p {
+            font-size: 0.92rem;
+            color: var(--text-body);
+        }
+
+        /* Lộ trình học tập suốt đời (Tabs + Hình ảnh) */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            border-radius: 50px;
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            color: var(--text-body);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 24px;
+            padding: 36px;
+            box-shadow: var(--shadow-md);
+            animation: fadeIn 0.35s ease;
+        }
+
+        .tab-content.active {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .tab-illus {
+            width: 100%;
+            height: 310px;
+            border-radius: 16px;
+            border: 1px solid var(--border-light);
+            overflow: hidden;
+        }
+
+        .tab-illus svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Checklist tương tác */
+        .checklist-container {
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 24px;
+            padding: 36px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .progress-bar-wrap {
+            width: 100%;
+            height: 14px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 14px 0 26px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), #059669);
+            transition: width 0.35s ease;
+        }
+
+        .check-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+            gap: 12px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            background: var(--bg-soft);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .check-item:hover {
+            background: #e0f2fe;
+            border-color: #7dd3fc;
+        }
+
+        .check-item input {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Bảng thành viên Nhóm 4 */
+        .table-wrap {
+            overflow-x: auto;
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-md);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.95rem;
+            color: var(--text-body);
+        }
+
+        th {
+            background: #f1f5f9;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        tr:hover td {
+            background: #f8fafc;
+        }
+
+        .role-badge {
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            background: #e0f2fe;
+            color: var(--primary-dark);
+            white-space: nowrap;
+        }
+
+        .role-leader {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        footer {
+            text-align: center;
+            padding: 44px 6%;
+            border-top: 1px solid var(--border-light);
+            background: #f8fafc;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        @media (max-width: 960px) {
+            .hero-wrapper, .feature-row, .tab-content.active { grid-template-columns: 1fr; }
+            .canvas-box { height: 360px; }
+            h1 { font-size: 2rem; }
+            .swot-grid, .check-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Thanh điều hướng -->
+    <nav>
+        <div class="logo"><span>DA15</span> HYUTE • NHÓM 4</div>
+        <ul class="nav-links">
+            <li><a href="#xu-huong">Công nghệ & AI</a></li>
+            <li><a href="#thi-truong">Thị trường FDI</a></li>
+            <li><a href="#swot">SWOT & Năng lực</a></li>
+            <li><a href="#lo-trinh">Học tập suốt đời</a></li>
+            <li><a href="#danh-gia">Tự đánh giá</a></li>
+            <li><a href="#thanh-vien">Nhóm 4</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section + Mô hình 3D tương tác thuần JS -->
+    <div class="hero-wrapper">
+        <div class="hero-content">
+            <span class="badge">HỌC PHẦN: TƯ DUY VÀ KỸ NĂNG HỢP TÁC CHUYÊN NGHIỆP (104262)</span>
+            <h1>Kế Hoạch Thích Ứng Với <strong>Thay Đổi Công Nghệ</strong> & <strong>Thị Trường Lao Động</strong></h1>
+            <p class="hero-desc">
+                Nghiên cứu chuyên sâu và xây dựng lộ trình phát triển năng lực dành cho sinh viên ngành <strong>Công nghệ Kỹ thuật Cơ khí – Chế tạo máy</strong> tại <strong>Trường Đại học Công nghệ Kỹ thuật Hưng Yên (HYUTE)</strong> trước làn sóng tự động hóa, AI và chuỗi cung ứng FDI.
+            </p>
+
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <h4>Công nghiệp 4.0</h4>
+                    <p>Chuyển dịch CNC, Robot & AI</p>
+                </div>
+                <div class="stat-item">
+                    <h4>4 Trụ Cột</h4>
+                    <p>Kiến thức • Kỹ năng • Thái độ • Số</p>
+                </div>
+                <div class="stat-item">
+                    <h4>70-20-10</h4>
+                    <p>Mô hình học tập suốt đời</p>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <a href="#xu-huong" class="btn btn-primary">Khám phá nội dung chi tiết</a>
+                <a href="#thanh-vien" class="btn btn-outline">Bảng phân công Nhóm 4</a>
+            </div>
+        </div>
+
+        <div class="canvas-box">
+            <canvas id="mech-canvas"></canvas>
+            <div class="hint-3d">🖱️ Giữ chuột trái để xoay cụm bánh răng 3D • Cuộn chuột để thu phóng</div>
+        </div>
+    </div>
+
+    <!-- Phần 1: Phân tích sự thay đổi của ngành Cơ khí do Công nghệ & AI -->
+    <section id="xu-huong">
+        <div class="section-title">
+            <span class="section-tag">PHẦN 1 • BỐI CẢNH CHUYỂN DỊCH</span>
+            <h2>Sự Thay Đổi Của Ngành Cơ Khí Do Công Nghệ & Trí Tuệ Nhân Tạo</h2>
+            <p>Công nghệ số không xóa bỏ ngành cơ khí chế tạo, nhưng đang tái định nghĩa hoàn toàn cách kỹ sư thiết kế, lập trình gia công và vận hành nhà máy.</p>
+        </div>
+
+        <div class="grid-3">
+            <!-- Card 1 + Hình minh họa CAD/AI -->
+            <div class="img-card">
+                <div class="illus-wrap">
+                    <svg viewBox="0 0 400 220" xmlns="http://w3.org">
+                        <defs>
+                            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#e0f2fe"/>
+                                <stop offset="100%" stop-color="#bae6fd"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="220" fill="url(#g1)"/>
+                        <g stroke="#0284c7" stroke-width="1" opacity="0.2">
+                            <path d="M0 40H400M0 80H400M0 120H400M0 160H400M0 200H400"/>
+                            <path d="M50 0V220M100 0V220M150 0V220M200 0V220M250 0V220M300 0V220M350 0V220"/>
+                        </g>
+                        <polygon points="200,45 280,90 200,135 120,90" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
+                        <polygon points="120,90 200,135 200,185 120,140" fill="#0284c7" stroke="#0369a1" stroke-width="2.5"/>
+                        <polygon points="280,90 200,135 200,185 280,140" fill="#0369a1" stroke="#0c4a6e" stroke-width="2.5"/>
+                        <ellipse cx="200" cy="90" rx="32" ry="18" fill="#ffffff" stroke="#0369a1" stroke-width="2"/>
+                        <circle cx="95" cy="55" r="18" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+                        <text x="95" y="60" font-size="11" font-weight="800" fill="#0284c7" text-anchor="middle">AI</text>
+                        <line x1="113" y1="62" x2="155" y2="82" stroke="#0284c7" stroke-width="2" stroke-dasharray="4 3"/>
+                        <rect x="275" y="32" width="95" height="28" rx="6" fill="#0f172a"/>
+                        <text x="322" y="50" font-size="11" font-weight="700" fill="#38bdf8" text-anchor="middle">CAD 3D • FEM</text>
+                    </svg>
+                </div>
+                <div class="img-card-body">
+                    <span class="card-chip">01. Thiết kế thông minh</span>
+                    <h3>AI & Thiết Kế Tạo Sinh (Generative Design)</h3>
+                    <p>Thay vì vẽ thủ công từng phương án, kỹ sư nhập các điều kiện biên (tải trọng, vật liệu, điểm ngàm) để AI tự động tính toán và đề xuất hàng trăm kết cấu tối ưu.</p>
+                    <ul>
+                        <li>Giảm từ 20% – 40% khối lượng chi tiết mà vẫn đảm bảo độ bền cơ học.</li>
+                        <li>Ứng dụng bản sao số (<strong>Digital Twin</strong>) để mô phỏng ứng suất, nhiệt độ và va chạm trước khi gia công thực tế.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Card 2 + Hình minh họa Máy CNC -->
+            <div class="img-card">
+                <div class="illus-wrap">
+                    <svg viewBox="0 0 400 220" xmlns="http://w3.org">
+                        <rect width="400" height="220" fill="#f1f5f9"/>
+                        <rect x="65" y="25" width="270" height="170" rx="14" fill="#334155" stroke="#0f172a" stroke-width="3"/>
+                        <rect x="85" y="45" width="165" height="115" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+                        <rect x="152" y="45" width="30" height="35" fill="#64748b"/>
+                        <polygon points="160,80 174,80 171,108 163,108" fill="#d97706"/>
+                        <rect x="135" y="108" width="65" height="24" rx="3" fill="#0284c7"/>
+                        <rect x="110" y="132" width="115" height="14" rx="2" fill="#475569"/>
+                        <circle cx="155" cy="105" r="3" fill="#f59e0b"/>
+                        <circle cx="179" cy="104" r="3" fill="#f59e0b"/>
+                        <rect x="262" y="45" width="58" height="115" rx="6" fill="#0f172a"/>
+                        <rect x="270" y="55" width="42" height="32" rx="3" fill="#0284c7"/>
+                        <text x="291" y="74" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle">G01 X120</text>
+                        <circle cx="278" cy="105" r="5" fill="#10b981"/>
+                        <circle cx="294" cy="105" r="5" fill="#f59e0b"/>
+                        <circle cx="308" cy="105" r="5" fill="#ef4444"/>
+                        <rect x="270" y="120" width="42" height="28" rx="3" fill="#1e293b"/>
+                    </svg>
+                </div>
+                <div class="img-card-body">
+                    <span class="card-chip">02. Gia công chính xác</span>
+                    <h3>Từ Máy Cơ Truyền Thống Sang CNC Đa Trục</h3>
+                    <p>Các xưởng sản xuất hiện đại đang thay thế dần máy tiện, máy phay cơ thủ công bằng trung tâm gia công CNC 3 trục, 4 trục và 5 trục tốc độ cao.</p>
+                    <ul>
+                        <li>Độ chính xác gia công đạt mức micromet (μm), đáp ứng các chi tiết khuôn mẫu và linh kiện phức tạp.</li>
+                        <li>Kỹ sư cần thành thạo lập trình CAM (Mastercam, NX) và tối ưu hóa đường chạy dao.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Card 3 + Hình minh họa Robot Công nghiệp -->
+            <div class="img-card">
+                <div class="illus-wrap">
+                    <svg viewBox="0 0 400 220" xmlns="http://w3.org">
+                        <rect width="400" height="220" fill="#eff6ff"/>
+                        <rect x="40" y="168" width="320" height="20" rx="10" fill="#334155"/>
+                        <circle cx="65" cy="178" r="6" fill="#94a3b8"/>
+                        <circle cx="130" cy="178" r="6" fill="#94a3b8"/>
+                        <circle cx="200" cy="178" r="6" fill="#94a3b8"/>
+                        <circle cx="270" cy="178" r="6" fill="#94a3b8"/>
+                        <circle cx="335" cy="178" r="6" fill="#94a3b8"/>
+                        <rect x="115" y="135" width="54" height="33" rx="6" fill="#0f172a"/>
+                        <line x1="142" y1="135" x2="115" y2="80" stroke="#0284c7" stroke-width="16" stroke-linecap="round"/>
+                        <line x1="115" y1="80" x2="215" y2="58" stroke="#2563eb" stroke-width="14" stroke-linecap="round"/>
+                        <line x1="215" y1="58" x2="245" y2="105" stroke="#0284c7" stroke-width="10" stroke-linecap="round"/>
+                        <circle cx="142" cy="135" r="10" fill="#f59e0b"/>
+                        <circle cx="115" cy="80" r="10" fill="#f59e0b"/>
+                        <circle cx="215" cy="58" r="9" fill="#f59e0b"/>
+                        <path d="M235 105 L230 122 M255 105 L260 122" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+                        <rect x="232" y="122" width="26" height="22" rx="4" fill="#10b981"/>
+                        <path d="M285 65 Q305 45 325 65" fill="none" stroke="#0284c7" stroke-width="2.5"/>
+                        <path d="M292 75 Q305 62 318 75" fill="none" stroke="#0284c7" stroke-width="2.5"/>
+                        <text x="305" y="95" font-size="11" font-weight="700" fill="#0369a1" text-anchor="middle">IoT • 24/7</text>
+                    </svg>
+                </div>
+                <div class="img-card-body">
+                    <span class="card-chip">03. Nhà máy tự động</span>
+                    <h3>Robot Công Nghiệp & Bảo Trì Dự Đoán</h3>
+                    <p>Dây chuyền sản xuất tích hợp cánh tay robot thực hiện các công đoạn lặp lại như cấp phôi, hàn tự động, lắp ráp và kiểm tra ngoại quan bằng thị giác máy tính.</p>
+                    <ul>
+                        <li>Cảm biến IoT thu thập dữ liệu rung động và nhiệt độ trục chính để AI dự báo hỏng hóc sớm.</li>
+                        <li>Giảm thiểu phế phẩm và nâng cao năng suất vận hành liên tục 24/7.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Khối phân tích sâu về thị trường lao động -->
+        <div class="feature-row" id="thi-truong">
+            <div class="feature-illus">
+                <svg viewBox="0 0 500 340" xmlns="http://w3.org">
+                    <rect width="500" height="340" fill="#f0f9ff"/>
+                    <polygon points="40,150 160,95 160,150 280,95 280,150 400,95 400,275 40,275" fill="#ffffff" stroke="#0284c7" stroke-width="3"/>
+                    <rect x="40" y="275" width="420" height="22" fill="#0f172a"/>
+                    <rect x="75" y="175" width="55" height="40" rx="4" fill="#bae6fd"/>
+                    <rect x="155" y="175" width="55" height="40" rx="4" fill="#bae6fd"/>
+                    <rect x="235" y="175" width="55" height="40" rx="4" fill="#bae6fd"/>
+                    <rect x="315" y="175" width="55" height="40" rx="4" fill="#bae6fd"/>
+                    <rect x="310" y="35" width="160" height="115" rx="12" fill="#0f172a"/>
+                    <text x="390" y="58" font-size="11" font-weight="700" fill="#38bdf8" text-anchor="middle">NHU CẦU KỸ SƯ FDI</text>
+                    <rect x="332" y="105" width="22" height="30" rx="3" fill="#64748b"/>
+                    <rect x="366" y="88" width="22" height="47" rx="3" fill="#38bdf8"/>
+                    <rect x="400" y="70" width="22" height="65" rx="3" fill="#10b981"/>
+                    <rect x="434" y="58" width="16" height="77" rx="3" fill="#f59e0b"/>
+                    <rect x="65" y="42" width="195" height="36" rx="18" fill="#0284c7"/>
+                    <text x="162" y="65" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">KCN HƯNG YÊN • FDI</text>
+                </svg>
+            </div>
+            <div class="feature-text">
+                <span class="section-tag">XU HƯỚNG THỊ TRƯỜNG LAO ĐỘNG</span>
+                <h3>Làn Sóng Đầu Tư FDI & Yêu Cầu Mới Của Doanh Nghiệp Tại Hưng Yên</h3>
+                <p>Với vị trí nằm trong vùng kinh tế trọng điểm Bắc Bộ, Hưng Yên và các tỉnh lân cận đang thu hút hàng loạt tập đoàn sản xuất cơ khí chính xác, linh kiện ô tô – điện tử từ Nhật Bản, Hàn Quốc và châu Âu.</p>
+                <p>Thị trường lao động không thiếu việc làm cho ngành cơ khí, nhưng đang phân hóa rõ rệt giữa <strong>lao động phổ thông giản đơn</strong> (dễ bị thay thế) và <strong>kỹ thuật viên/kỹ sư làm chủ công nghệ</strong>.</p>
+                <ul class="feature-list">
+                    <li><strong>Nhu cầu cao về kỹ sư hiện trường:</strong> Biết đọc bản vẽ kỹ thuật chuẩn quốc tế (JIS, ISO), vận hành máy CNC và xử lý lỗi công nghệ.</li>
+                    <li><strong>Ưu tiên ngoại ngữ chuyên ngành:</strong> Ứng viên biết Tiếng Nhật (N4–N3) hoặc Tiếng Anh kỹ thuật có mức thu nhập khởi điểm cao hơn 30% – 50% và cơ hội tu nghiệp nước ngoài.</li>
+                    <li><strong>Tác phong công nghiệp chuẩn mực:</strong> Doanh nghiệp FDI đánh giá rất cao kỷ luật 5S, an toàn lao động (HSE) và tư duy cải tiến liên tục (Kaizen).</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Phần 2: Phân tích SWOT & Bộ năng lực người lao động cần có -->
+    <div class="bg-alt" id="swot">
+        <section class="bg-alt-inner">
+            <div class="section-title">
+                <span class="section-tag">PHẦN 2 • ĐỊNH VỊ & NĂNG LỰC</span>
+                <h2>Phân Tích SWOT & Bộ Năng Lực Cần Có Của Kỹ Sư Cơ Khí</h2>
+                <p>Nhận diện rõ điểm mạnh, điểm yếu nội tại cùng cơ hội và thách thức từ thị trường để xây dựng khung năng lực thích ứng toàn diện.</p>
+            </div>
+
+            <div class="swot-grid">
+                <div class="swot-box">
+                    <h3><span>S</span> Điểm mạnh (Strengths)</h3>
+                    <ul>
+                        <li>Được đào tạo bài bản cả lý thuyết nền tảng lẫn thực hành gia công tại xưởng trường HYUTE.</li>
+                        <li>Tư duy kỹ thuật logic, khả năng đọc hiểu bản vẽ cơ khí và làm quen nhanh với phần mềm CAD/CAM.</li>
+                        <li>Sức trẻ, tinh thần chịu khó học hỏi và khả năng tiếp cận công cụ số, AI nhanh nhạy.</li>
+                    </ul>
+                </div>
+
+                <div class="swot-box w">
+                    <h3><span>W</span> Điểm yếu (Weaknesses)</h3>
+                    <ul>
+                        <li>Kinh nghiệm xử lý sự cố thực tế trên dây chuyền sản xuất công nghiệp quy mô lớn còn hạn chế.</li>
+                        <li>Năng lực ngoại ngữ giao tiếp và thuật ngữ kỹ thuật chuyên ngành chưa đồng đều.</li>
+                        <li>Kỹ năng mềm như làm việc nhóm theo quy trình chuẩn và thuyết trình báo cáo kỹ thuật cần rèn luyện thêm.</li>
+                    </ul>
+                </div>
+
+                <div class="swot-box o">
+                    <h3><span>O</span> Cơ hội (Opportunities)</h3>
+                    <ul>
+                        <li>Hệ sinh thái các khu công nghiệp lớn ngay tại Hưng Yên tạo nguồn việc làm dồi dào sau khi tốt nghiệp.</li>
+                        <li>Nhiều chương trình thực tập hưởng lương tại doanh nghiệp và cơ hội làm việc tại Nhật Bản theo diện kỹ sư.</li>
+                        <li>Kho tài liệu học tập mở, khóa học trực tuyến và công cụ AI hỗ trợ tự học mọi lúc mọi nơi.</li>
+                    </ul>
+                </div>
+
+                <div class="swot-box t">
+                    <h3><span>T</span> Thách thức (Threats)</h3>
+                    <ul>
+                        <li>Nguy cơ đào thải cao đối với lao động chỉ biết thao tác thủ công đơn giản, ngại cập nhật phần mềm mới.</li>
+                        <li>Tốc độ đổi mới công nghệ máy móc và phiên bản phần mềm thiết kế diễn ra liên tục.</li>
+                        <li>Cạnh tranh gay gắt về vị trí việc làm chất lượng cao tại các tập đoàn đa quốc gia.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 style="text-align: center; font-size: 1.45rem; margin-bottom: 24px; color: var(--text-main);">Khung 4 Trụ Cột Năng Lực Cốt Lõi Người Lao Động Cần Trang Bị</h3>
+            <div class="ksa-grid">
+                <div class="ksa-card">
+                    <div class="num">01</div>
+                    <h4>Kiến Thức Chuyên Môn (Knowledge)</h4>
+                    <p>Nắm vững nguyên lý máy, vật liệu học, dung sai lắp ghép, công nghệ chế tạo máy và quy trình kiểm tra chất lượng sản phẩm (QC/QA).</p>
+                </div>
+                <div class="ksa-card">
+                    <div class="num">02</div>
+                    <h4>Kỹ Năng Thực Hành & Số (Skills)</h4>
+                    <p>Thành thạo AutoCAD, SolidWorks, Mastercam; vận hành được máy cơ và máy CNC; biết ứng dụng AI để tối ưu công việc và tra cứu kỹ thuật.</p>
+                </div>
+                <div class="ksa-card">
+                    <div class="num">03</div>
+                    <h4>Ngoại Ngữ & Hợp Tác (Communication)</h4>
+                    <p>Sử dụng được Tiếng Nhật hoặc Tiếng Anh trong đọc tài liệu kỹ thuật; phối hợp nhóm hiệu quả theo mô hình Agile và giao tiếp đa văn hóa.</p>
+                </div>
+                <div class="ksa-card">
+                    <div class="num">04</div>
+                    <h4>Thái Độ & Kỷ Luật (Attitude)</h4>
+                    <p>Tuân thủ tuyệt đối an toàn lao động, duy trì tác phong 5S, trung thực trong số liệu kỹ thuật và có tinh thần học tập suốt đời (Kaizen).</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Phần 3: Kế hoạch học tập suốt đời -->
+    <section id="lo-trinh">
+        <div class="section-title">
+            <span class="section-tag">PHẦN 3 • LỘ TRÌNH HÀNH ĐỘNG</span>
+            <h2>Kế Hoạch Học Tập Suốt Đời Của Sinh Viên Ngành Cơ Khí</h2>
+            <p>Chia nhỏ mục tiêu theo từng giai đoạn từ năm nhất đại học đến khi đi làm chính thức, vận dụng nguyên lý học tập 70 – 20 – 10 và chu trình cải tiến PDCA.</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab(event, 'gd1')">Giai đoạn 1: Năm 1 – Năm 2 (Xây nền tảng)</button>
+            <button class="tab-btn" onclick="openTab(event, 'gd2')">Giai đoạn 2: Năm 3 – Năm 4 (Chuyên sâu & Thực tập)</button>
+            <button class="tab-btn" onclick="openTab(event, 'gd3')">Giai đoạn 3: Sau tốt nghiệp (Mô hình 70-20-10)</button>
+        </div>
+
+        <div id="gd1" class="tab-content active">
+            <div>
+                <span class="card-chip">GIAI ĐOẠN 1 • NĂM 1 – NĂM 2</span>
+                <h3>Xây Dựng Gốc Rễ Kỹ Thuật & Thói Quen Tự Học</h3>
+                <p style="margin: 12px 0; color: var(--text-body);">Đây là giai đoạn bản lề giúp sinh viên chuyển đổi từ tư duy học phổ thông sang tư duy kỹ thuật hệ thống và làm quen với môi trường xưởng cơ khí:</p>
+                <ul class="feature-list">
+                    <li><strong>Nắm chắc môn cơ sở ngành:</strong> Hình họa – Vẽ kỹ thuật, Cơ lý thuyết, Sức bền vật liệu và Vật liệu cơ khí.</li>
+                    <li><strong>Thực hành tay nghề cơ bản:</strong> Rèn luyện kỹ năng nguội, tiện cơ, phay cơ để hiểu rõ bản chất vật lý của quá trình cắt gọt kim loại.</li>
+                    <li><strong>Làm chủ công cụ số nền tảng:</strong> Thành thạo tin học văn phòng, vẽ kỹ thuật 2D trên AutoCAD và khai thác AI đúng cách để giải thích kiến thức khó.</li>
+                    <li><strong>Khởi động ngoại ngữ sớm:</strong> Duy trì học Tiếng Nhật (mục tiêu đạt trình độ N4 hết năm 2) hoặc Tiếng Anh giao tiếp cơ bản.</li>
+                </ul>
+            </div>
+            <div class="tab-illus">
+                <svg viewBox="0 0 420 310" xmlns="http://w3.org">
+                    <rect width="420" height="310" fill="#f0f9ff"/>
+                    <rect x="45" y="40" width="330" height="230" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="3"/>
+                    <rect x="60" y="55" width="300" height="200" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+                    <rect x="95" y="135" width="60" height="40" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+                    <rect x="155" y="120" width="90" height="70" fill="#bae6fd" stroke="#0369a1" stroke-width="2"/>
+                    <rect x="245" y="135" width="60" height="40" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+                    <line x1="80" y1="155" x2="320" y2="155" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="8 4"/>
+                    <rect x="235" y="215" width="125" height="40" fill="#f8fafc" stroke="#0369a1" stroke-width="1.5"/>
+                    <text x="297" y="238" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">HYUTE • NĂM 1-2</text>
+                </svg>
+            </div>
+        </div>
+
+        <div id="gd2" class="tab-content">
+            <div>
+                <span class="card-chip">GIAI ĐOẠN 2 • NĂM 3 – NĂM 4</span>
+                <h3>Làm Chủ CAD/CAM/CNC & Trải Nghiệm Doanh Nghiệp</h3>
+                <p style="margin: 12px 0; color: var(--text-body);">Tập trung vào các học phần chuyên ngành sâu, tham gia nghiên cứu khoa học và cọ xát trực tiếp tại nhà máy:</p>
+                <ul class="feature-list">
+                    <li><strong>Thiết kế 3D & Lập trình gia công:</strong> Thành thạo thiết kế chi tiết, lắp ráp cụm máy trên SolidWorks/Inventor và lập trình CNC trên Mastercam.</li>
+                    <li><strong>Tham gia thực tập doanh nghiệp:</strong> Trải nghiệm quy trình sản xuất thực tế tại các nhà máy cơ khí FDI, học cách đọc phiếu công nghệ và kiểm soát chất lượng.</li>
+                    <li><strong>Hoàn thiện chứng chỉ đầu ra:</strong> Đạt chuẩn Tiếng Nhật N3 hoặc TOEIC 550+, hoàn thành đồ án môn học và đồ án tốt nghiệp gắn với bài toán thực tế.</li>
+                    <li><strong>Xây dựng hồ sơ năng lực (Portfolio):</strong> Lưu trữ các bản vẽ 3D, quy trình công nghệ đã thiết kế để sẵn sàng ứng tuyển vị trí kỹ sư.</li>
+                </ul>
+            </div>
+            <div class="tab-illus">
+                <svg viewBox="0 0 420 310" xmlns="http://w3.org">
+                    <rect width="420" height="310" fill="#eff6ff"/>
+                    <rect x="55" y="45" width="310" height="190" rx="14" fill="#0f172a"/>
+                    <rect x="70" y="60" width="280" height="150" rx="6" fill="#1e293b"/>
+                    <path d="M100 175 L100 95 L230 95 L230 175 L130 175 L130 120 L200 120" fill="none" stroke="#38bdf8" stroke-width="3"/>
+                    <circle cx="200" cy="120" r="6" fill="#f59e0b"/>
+                    <text x="295" y="100" font-size="11" font-weight="700" fill="#10b981" text-anchor="middle">JLPT N3</text>
+                    <text x="295" y="125" font-size="11" font-weight="700" fill="#38bdf8" text-anchor="middle">CAD/CAM</text>
+                    <text x="295" y="150" font-size="11" font-weight="700" fill="#f59e0b" text-anchor="middle">THỰC TẬP</text>
+                    <rect x="185" y="235" width="50" height="25" fill="#64748b"/>
+                    <rect x="145" y="260" width="130" height="12" rx="6" fill="#334155"/>
+                </svg>
+            </div>
+        </div>
+
+        <div id="gd3" class="tab-content">
+            <div>
+                <span class="card-chip">GIAI ĐOẠN 3 • SAU TỐT NGHIỆP</span>
+                <h3>Phát Triển Nghề Nghiệp Bền Vững Theo Mô Hình 70 - 20 - 10</h3>
+                <p style="margin: 12px 0; color: var(--text-body);">Công nghệ thay đổi từng năm, do đó việc học sau khi rời giảng đường quyết định tốc độ thăng tiến của người kỹ sư:</p>
+                <ul class="feature-list">
+                    <li><strong>70% Học qua trải nghiệm công việc thực tế:</strong> Trực tiếp tham gia tối ưu quy trình gia công, thiết kế đồ gá cải tiến (Kaizen) và xử lý các lỗi phát sinh trên dây chuyền.</li>
+                    <li><strong>20% Học từ đồng nghiệp & chuyên gia:</strong> Học hỏi kinh nghiệm thực chiến từ các kỹ sư đi trước, quản đốc phân xưởng và tham gia cộng đồng kỹ thuật.</li>
+                    <li><strong>10% Học qua các khóa đào tạo chính quy:</strong> Cập nhật chứng chỉ mới về lập trình robot công nghiệp, quản lý sản xuất tinh gọn (Lean Six Sigma) và tự động hóa.</li>
+                    <li><strong>Đánh giá định kỳ theo vòng tròn PDCA:</strong> Lập kế hoạch (Plan) – Thực hiện (Do) – Kiểm tra kết quả (Check) – Điều chỉnh mục tiêu mỗi 6 tháng (Act).</li>
+                </ul>
+            </div>
+            <div class="tab-illus">
+                <svg viewBox="0 0 420 310" xmlns="http://w3.org">
+                    <rect width="420" height="310" fill="#f8fafc"/>
+                    <circle cx="155" cy="155" r="90" fill="#0284c7"/>
+                    <path d="M155 155 L155 65 A90 90 0 0 1 240 185 Z" fill="#10b981"/>
+                    <path d="M155 155 L240 185 A90 90 0 0 1 200 232 Z" fill="#f59e0b"/>
+                    <circle cx="155" cy="155" r="45" fill="#ffffff"/>
+                    <text x="155" y="160" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">PDCA</text>
+                    <rect x="275" y="95" width="16" height="16" rx="4" fill="#0284c7"/>
+                    <text x="300" y="108" font-size="13" font-weight="700" fill="#0f172a">70% Thực tế</text>
+                    <rect x="275" y="145" width="16" height="16" rx="4" fill="#10b981"/>
+                    <text x="300" y="158" font-size="13" font-weight="700" fill="#0f172a">20% Cố vấn</text>
+                    <rect x="275" y="195" width="16" height="16" rx="4" fill="#f59e0b"/>
+                    <text x="300" y="208" font-size="13" font-weight="700" fill="#0f172a">10% Khóa học</text>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Phần 4: Công cụ tự đánh giá mức độ sẵn sàng -->
+    <div class="bg-alt" id="danh-gia">
+        <section class="bg-alt-inner">
+            <div class="section-title">
+                <span class="section-tag">PHẦN 4 • CÔNG CỤ TƯƠNG TÁC</span>
+                <h2>Bảng Tự Đánh Giá Mức Độ Sẵn Sàng Thích Ứng</h2>
+                <p>Tích chọn các tiêu chí bạn đã đạt được để hệ thống tính toán chỉ số sẵn sàng nghề nghiệp của bản thân.</p>
+            </div>
+
+            <div class="checklist-container">
+                <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 1.05rem;">
+                    <span>Tiến độ hoàn thiện năng lực thích ứng cá nhân</span>
+                    <span id="progress-text" style="color: var(--primary); font-size: 1.3rem;">0%</span>
+                </div>
+                <div class="progress-bar-wrap">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+
+                <div class="check-grid">
+                    <label class="check-item"><input type="checkbox" class="skill-check"> Đọc hiểu thành thạo bản vẽ kỹ thuật, ký hiệu dung sai và nhám bề mặt</label>
+                    <label class="check-item"><input type="checkbox" class="skill-check"> Sử dụng được phần mềm thiết kế 2D (AutoCAD) và mô hình hóa 3D (SolidWorks)</label>
+                    <label class="check-item"><input type="checkbox" class="skill-check"> Nắm vững nguyên lý gia công cắt gọt và quy trình vận hành máy CNC cơ bản</label>
+                    <label class="check-item"><input type="checkbox" class="skill-check"> Biết ứng dụng công cụ AI để tra cứu tiêu chuẩn kỹ thuật và tối ưu học tập</label>
+                    <label class="check-item"><input type="checkbox" class="skill-check"> Có lộ trình học ngoại ngữ (Tiếng Nhật hoặc Tiếng Anh) rõ ràng mỗi tuần</label>
+                    <label class="check-item"><input type="checkbox" class="skill-check"> Rèn luyện tác phong 5S, an toàn lao động và kỹ năng làm việc nhóm Agile</label>
+                    <label class="check-item"><input type="checkbox" class="skill-check"> Chủ động tìm hiểu thông tin tuyển dụng của các doanh nghiệp cơ khí FDI</label>
+                    <label class="check-item"><input type="checkbox" class="skill-check"> Duy trì thói quen ghi chép, tổng kết kiến thức mới theo chu trình PDCA</label>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Phần 5: Danh sách thành viên Nhóm 4 -->
+    <section id="thanh-vien">
+        <div class="section-title">
+            <span class="section-tag">PHẦN 5 • TỔ CHỨC THỰC HIỆN</span>
+            <h2>Danh Sách Thành Viên & Phân Công Nhiệm Vụ Nhóm 4</h2>
+            <p>Học phần: Tư duy và kỹ năng hợp tác chuyên nghiệp (Lớp 104262) • Giảng viên hướng dẫn: ThS. Phương Lê Ngọc</p>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Họ và tên</th>
+                        <th>Mã sinh viên</th>
+                        <th>Vai trò / Chức vụ</th>
+                        <th>Nhiệm vụ phân công cụ thể</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1</strong></td>
+                        <td><strong>TRẦN VĂN ĐIỆP</strong></td>
+                        <td>10426035</td>
+                        <td><span class="role-badge role-leader">Nhóm trưởng</span></td>
+                        <td>Điều phối chung, lập kế hoạch thực hiện, tổng hợp báo cáo Word và nộp bài</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2</strong></td>
+                        <td><strong>LÊ TUẤN ANH</strong></td>
+                        <td>10426005</td>
+                        <td><span class="role-badge">Thành viên</span></td>
+                        <td>Làm web (Thiết kế, lập trình và xuất bản trang web minh họa sản phẩm dự án DA15) và thuyết trình</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3</strong></td>
+                        <td><strong>PHẠM MINH CHÍNH</strong></td>
+                        <td>10426023</td>
+                        <td><span class="role-badge">Thành viên</span></td>
+                        <td>Phân tích sự thay đổi của ngành Cơ khí do công nghệ, AI và nhu cầu thị trường lao động</td>
+                    </tr>
+                    <tr>
+                        <td><strong>4</strong></td>
+                        <td><strong>NGUYỄN ĐĂNG QUANG</strong></td>
+                        <td>10426128</td>
+                        <td><span class="role-badge">Thành viên</span></td>
+                        <td>Phân tích cơ hội, thách thức (SWOT) và xác định bộ năng lực người lao động cần có</td>
+                    </tr>
+                    <tr>
+                        <td><strong>5</strong></td>
+                        <td><strong>ĐỖ GIA HUY</strong></td>
+                        <td>10426083</td>
+                        <td><span class="role-badge">Thành viên</span></td>
+                        <td>Xây dựng kế hoạch học tập suốt đời cho sinh viên (giai đoạn đại học và sau tốt nghiệp)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>6</strong></td>
+                        <td><strong>MAI TRẦN ANH DŨNG</strong></td>
+                        <td>10426044</td>
+                        <td><span class="role-badge">Thành viên</span></td>
+                        <td>Tìm kiếm hình ảnh, số liệu minh họa, hỗ trợ thiết kế slide và in ấn bản cứng báo cáo</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>Nhóm 4 • Đề tài DA15: Xây dựng kế hoạch thích ứng với thay đổi công nghệ và thị trường lao động</strong></p>
+        <p style="margin-top: 6px;">Trường Đại học Công nghệ Kỹ thuật Hưng Yên (HYUTE) • Năm học 2026</p>
+    </footer>
+
+    <!-- Bộ dựng hình 3D thuần JavaScript (Chạy độc lập 100%, không cần tải thư viện ngoài) -->
+    <script>
+        (function() {
+            const canvas = document.getElementById('mech-canvas');
+            const ctx = canvas.getContext('2d');
+            const box = canvas.parentElement;
+
+            let width, height;
+            function resize() {
+                const dpr = window.devicePixelRatio || 1;
+                width = box.clientWidth;
+                height = box.clientHeight;
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            // Tạo dữ liệu hình học 3D cho 1 bánh răng có độ dày (mặt trước, mặt sau, các mặt bên răng)
+            function buildGear3D(cx, cy, cz, radius, teeth, thickness, holeRadius, baseColor, sideColor, strokeColor) {
+                const toothDepth = radius * 0.17;
+                const step = (Math.PI * 2) / teeth;
+                const profile = [];
+
+                for (let i = 0; i < teeth; i++) {
+                    const a0 = i * step;
+                    const a1 = a0 + step * 0.22;
+                    const a2 = a0 + step * 0.35;
+                    const a3 = a0 + step * 0.65;
+                    const a4 = a0 + step * 0.78;
+
+                    profile.push([Math.cos(a0) * radius, Math.sin(a0) * radius]);
+                    profile.push([Math.cos(a1) * radius, Math.sin(a1) * radius]);
+                    profile.push([Math.cos(a2) * (radius + toothDepth), Math.sin(a2) * (radius + toothDepth)]);
+                    profile.push([Math.cos(a3) * (radius + toothDepth), Math.sin(a3) * (radius + toothDepth)]);
+                    profile.push([Math.cos(a4) * radius, Math.sin(a4) * radius]);
+                }
+
+                const holePts = [];
+                const holeSegs = 24;
+                for (let i = 0; i < holeSegs; i++) {
+                    const a = (i / holeSegs) * Math.PI * 2;
+                    holePts.push([Math.cos(a) * holeRadius, Math.sin(a) * holeRadius]);
+                }
+
+                return {
+                    cx, cy, cz,
+                    radius, teeth, thickness, holeRadius,
+                    baseColor, sideColor, strokeColor,
+                    profile, holePts,
+                    spin: 0
+                };
+            }
+
+            // Cụm 3 bánh răng truyền động ăn khớp
+            const gears = [
+                buildGear
